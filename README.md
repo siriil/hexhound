@@ -243,15 +243,3 @@ directory. [`AGENTS.md`](AGENTS.md) is a short operator reference.
 The `docs/` directory contains the full documentation source: CLI reference, scan modes,
 instructions, viewer, LLM providers, integrations, tools, and advanced configuration.
 
-## Security and authorized use
-
-Hexhound actively tests the targets you point it at. Only run it against systems you own or have
-explicit written permission to test, and stay within the agreed scope. Unauthorized testing is
-illegal in most jurisdictions. You alone are responsible for obtaining authorization and complying
-with the law. Hexhound is provided "as is" with no warranty or liability for misuse.
-
-## Acknowledgements
-
-Hexhound builds on open-source work from LiteLLM, Caido, Nuclei, Playwright, Bubble Tea, and many
-other projects. Thanks to their maintainers.
-
