@@ -61,6 +61,32 @@ checkout you installed it from:
 uv sync --upgrade
 ```
 
+### CheatSheet
+
+End-to-end example: load the environment, configure an OpenAI-compatible endpoint, run a quick
+multi-target scan, inspect the run, and open the report.
+
+```bash
+set -a && . ./.env && set +a
+
+export OPENCODE_API_KEY="oc_sk_XXXX"
+export HEXHOUND_LLM="openai/deepseek-v4.1-flash"
+export LLM_API_BASE="https://opencode.ai/inference/go/openai/v1"
+export LLM_API_KEY="$OPENCODE_API_KEY"
+export HEXHOUND_API_TYPE="chat_completions"
+export LLM_EXTRA_HEADERS="{\"x-opencode-session\":\"strix-$(date +%s)\",\"User-Agent\":\"strix-agent/1.0\"}"
+export HEXHOUND_REASONING_EFFORT="high"
+export HEXHOUND_CACHE_BLOCK_TOKENS="64"
+
+.venv/bin/hexhound -n --target https://example.com --target ./project --scan-mode quick
+
+# Cada auditoría crea hexhound_runs/<run-name>/
+jq '.status, .llm_usage.cost' hexhound_runs/<run-name>/run.json
+
+# report
+.venv/bin/hexhound view <run-name> --port 8765
+```
+
 ---
 
 ## Local-only build
