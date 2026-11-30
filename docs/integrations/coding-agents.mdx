@@ -1,0 +1,59 @@
+---
+title: "Coding Agents"
+description: "Use Hexhound from Claude Code, Cursor, Codex, and other AI agents"
+---
+
+Hexhound is built to be driven by AI coding agents. The repository ships agent skills that teach an
+agent how to run pentests, remediate findings, and add scanning to CI.
+
+## Install the Skills
+
+The workflow packs live under `skills/` and follow the open `SKILL.md` standard, so they work with
+Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and other compatible agents. Point the agent at
+the relevant `SKILL.md`, or copy the folder into the agent's skills directory:
+
+```bash
+cp -r skills/penetration-testing-with-hexhound ~/.config/<agent>/skills/
+```
+
+| Skill | What your agent learns |
+|-------|------------------------|
+| `penetration-testing-with-hexhound` | Run headless scans against code, URLs, domains, or IPs with budget caps, and read the results |
+| `fix-security-vulnerabilities-with-hexhound` | Triage findings, fix root causes, and re-run Hexhound to verify each fix |
+| `ci-security-scanning-with-hexhound` | Add security scanning to any CI with the self-hosted CLI |
+| `application-security-testing` | Assess a whole product: choose the right test for each asset, then rank the findings into one remediation plan |
+| `web-app-penetration-testing` | Black-box pentest of a live web app or staging site — scope, credentials, and multi-account access-control testing |
+| `api-security-testing` | Test a REST/GraphQL API against the OWASP API Security Top 10 — schema-driven enumeration, BOLA/IDOR, authz |
+| `owasp-top-10-testing` | Systematic OWASP Top 10 assessment with honest per-category coverage |
+| `find-security-vulnerabilities-in-code` | White-box security review of a repo or working tree, with exploits to confirm findings |
+
+## Local-only runtime
+
+This build runs locally in a Docker sandbox with your own LLM endpoint. It has no managed-cloud CLI,
+no telemetry, and no update checks. The only outbound traffic is to the model endpoint you configure
+and the targets you authorize.
+
+## Agent-Friendly Interfaces
+
+Everything an agent needs is machine-readable:
+
+- **Headless CLI** — `hexhound -n` runs without the TUI and exits with `0` (clean), `1` (error), or `2` (vulnerabilities found).
+- **Structured results** — every run writes `vulnerabilities.json`, `vulnerabilities.csv`, `findings.sarif` (SARIF 2.1.0), and per-finding Markdown under `hexhound_runs/<run-name>/`.
+- **Budget controls** — `--max-budget` and `--max-turns` give agents hard cost/time caps.
+- **`AGENTS.md`** — the repository's operator guide with a quick reference.
+
+## Example Prompts
+
+Once the agent can see the skills, prompts like these work:
+
+```text
+Pentest this repo with Hexhound (quick mode, $10 budget) and summarize the findings.
+```
+
+```text
+Fix all critical and high findings from the last Hexhound run, then re-scan to verify.
+```
+
+```text
+Add Hexhound security scanning to our CI pipeline so every change gets tested.
+```

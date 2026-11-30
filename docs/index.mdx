@@ -1,0 +1,108 @@
+---
+title: "Introduction"
+description: "Local-first autonomous AI pentesting"
+---
+
+Hexhound runs teams of autonomous AI agents that test code, APIs, and deployed applications, validate what they find with working proofs of concept, and write the evidence to disk. It is built for developers and security teams that need fast, repeatable testing without sending target data to a managed service.
+
+<Frame>
+  <img src="/images/screenshot.png" alt="Hexhound dashboard" />
+</Frame>
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Install and run your first scan in minutes.
+  </Card>
+  <Card title="CLI Reference" icon="terminal" href="/usage/cli">
+    Learn all command-line options.
+  </Card>
+  <Card title="Tools" icon="wrench" href="/tools/overview">
+    Explore the security testing toolkit.
+  </Card>
+  <Card title="CI/CD" icon="code-branch" href="/integrations/ci-cd">
+    Run headless scans in any pipeline.
+  </Card>
+</CardGroup>
+
+## Use Cases
+
+- **Application Security Testing** — Detect and validate critical vulnerabilities in your applications
+- **Rapid Penetration Testing** — Get penetration tests done in hours, not weeks
+- **Bug Bounty Automation** — Automate research and generate PoCs for faster reporting
+- **CI/CD Integration** — Block vulnerabilities before they reach production
+
+## Key Capabilities
+
+- **Full hacker toolkit** — Browser automation, HTTP proxy, terminal, Python runtime
+- **Real validation** — Working PoCs, not false positives
+- **Multi-agent orchestration** — Specialized agents collaborate on complex targets
+- **Developer-first CLI** — Interactive TUI or headless mode for automation
+
+## Security Tools
+
+Hexhound agents come equipped with a comprehensive toolkit:
+
+| Tool | Purpose |
+|------|---------|
+| HTTP Proxy | Full request/response manipulation and analysis |
+| Browser Automation | Multi-tab browser for XSS, CSRF, auth flow testing |
+| Terminal | Interactive shells for command execution |
+| Python Runtime | Custom exploit development and validation |
+| Reconnaissance | Automated OSINT and attack surface mapping |
+| Code Analysis | Static and dynamic analysis capabilities |
+
+## Vulnerability Coverage
+
+| Category | Examples |
+|----------|----------|
+| Access Control | IDOR, privilege escalation, auth bypass |
+| Injection | SQL, NoSQL, command injection |
+| Server-Side | SSRF, XXE, deserialization |
+| Client-Side | XSS, prototype pollution, DOM vulnerabilities |
+| Business Logic | Race conditions, workflow manipulation |
+| Authentication | JWT vulnerabilities, session management |
+| Infrastructure | Misconfigurations, exposed services |
+
+## Multi-Agent Architecture
+
+Hexhound uses a graph of specialized agents for comprehensive security testing:
+
+- **Distributed Workflows** — Specialized agents for different attacks and assets
+- **Scalable Testing** — Parallel execution for fast comprehensive coverage
+- **Dynamic Coordination** — Agents collaborate and share discoveries
+
+## Quick Example
+
+<CodeGroup>
+```bash Vercel AI Gateway
+# Install from this source tree
+pip install -e .
+
+# Configure
+export HEXHOUND_LLM="vercel_ai_gateway/zai/glm-5.3"
+export LLM_API_KEY="your-api-key"
+
+# Scan
+hexhound --target ./your-app
+```
+
+```bash OpenRouter
+# Install from this source tree
+pip install -e .
+
+# Configure
+export HEXHOUND_LLM="openrouter/z-ai/glm-5.3"
+export LLM_API_KEY="your-api-key"
+
+# Scan
+hexhound --target ./your-app
+```
+</CodeGroup>
+
+## Local-first by design
+
+Scans run in a Docker sandbox on your machine, use the LLM endpoint you configure, and write results to `hexhound_runs/`. There is no telemetry, no update check, and no managed cloud component. The local dashboard can export the full report to PDF in English or Spanish.
+
+<Warning>
+Only test applications you own or have explicit permission to test.
+</Warning>

@@ -1,0 +1,96 @@
+---
+title: "Quick Start"
+description: "Install Hexhound and run your first security scan"
+---
+
+## Prerequisites
+
+- Docker (running)
+- Python 3.12+
+- An LLM API key from any [supported provider](/llm-providers/overview) (OpenAI, Anthropic, Google, local models, etc.)
+
+## Installation
+
+From this source tree:
+
+```bash
+pip install -e .
+# or: uv sync && uv run hexhound ...
+```
+
+The Docker sandbox image must exist locally; this build never pulls it:
+
+```bash
+docker build -t hexhound-sandbox:latest -f containers/Dockerfile .
+```
+
+## Configuration
+
+Set your LLM provider. The examples use GLM-5.3 through
+[Vercel AI Gateway](/llm-providers/vercel-ai-gateway) or [OpenRouter](/llm-providers/openrouter):
+
+<CodeGroup>
+```bash Vercel AI Gateway
+export HEXHOUND_LLM="vercel_ai_gateway/zai/glm-5.3"
+export LLM_API_KEY="your-api-key"
+```
+
+```bash OpenRouter
+export HEXHOUND_LLM="openrouter/z-ai/glm-5.3"
+export LLM_API_KEY="your-api-key"
+```
+
+```bash Local endpoint
+export HEXHOUND_LLM="openai/local-model"
+export LLM_API_BASE="http://127.0.0.1:11434/v1"
+export LLM_API_KEY="local"
+```
+</CodeGroup>
+
+<Tip>
+For best results, use `zai/glm-5.3`, `deepseek/deepseek-v4.1-flash-1017`,
+`anthropic/claude-opus-5-5`, or `openai/gpt-6.1-sol`.
+</Tip>
+
+## Run Your First Scan
+
+```bash
+hexhound --target ./your-app
+```
+
+<Note>
+Results are saved to `hexhound_runs/<run-name>`. If the sandbox image is missing, build it with the
+command above or set `HEXHOUND_IMAGE` to an existing image tag.
+</Note>
+
+## Target Types
+
+Hexhound accepts multiple target types:
+
+```bash
+# Local codebase
+hexhound --target ./app-directory
+
+# Source repository
+hexhound --target https://git.example.com/org/repo
+
+# Live web application
+hexhound --target https://your-app.com
+
+# Multiple targets (white-box testing)
+hexhound -t https://git.example.com/org/repo -t https://your-app.com
+
+# Targets from a file, one target per non-empty, non-comment line
+hexhound --target-list ./targets.txt
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="CLI Options" icon="terminal" href="/usage/cli">
+    Explore all command-line options.
+  </Card>
+  <Card title="Scan Modes" icon="gauge" href="/usage/scan-modes">
+    Choose the right scan depth.
+  </Card>
+</CardGroup>

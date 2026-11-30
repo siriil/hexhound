@@ -1,0 +1,110 @@
+---
+title: "CI/CD Integration"
+description: "Run Hexhound in any CI/CD pipeline"
+---
+
+Hexhound runs in headless mode for automated pipelines.
+
+## Headless Mode
+
+Use the `-n` or `--non-interactive` flag:
+
+```bash
+hexhound -n --target ./app --scan-mode quick
+```
+
+For pull-request style CI runs, Hexhound automatically scopes quick scans to changed files. You can
+force this behavior and set a base ref explicitly:
+
+```bash
+hexhound -n --target ./app --scan-mode quick --scope-mode diff --diff-base origin/main
+```
+
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| 0 | No vulnerabilities found (with `--fail-on`, none at or above the threshold) |
+| 1 | Execution error |
+| 2 | Vulnerabilities found (with `--fail-on`, at least one at or above the threshold) |
+
+To fail only on serious findings, pass `--fail-on` with a minimum severity. Lower findings are still
+reported but exit `0`, so a passing job does not mean the report is empty:
+
+```bash
+hexhound -n --target ./app --scan-mode quick --fail-on high
+```
+
+## Installation in a pipeline
+
+The package is installed from the checked-out source tree, and the sandbox image must be available
+on the runner:
+
+```bash
+pip install .
+docker build -t hexhound-sandbox:latest -f containers/Dockerfile .
+```
+
+## GitLab CI
+
+```yaml .gitlab-ci.yml
+security-scan:
+  image: python:3.12
+  services:
+    - docker:dind
+  variables:
+    HEXHOUND_LLM: $HEXHOUND_LLM
+    LLM_API_KEY: $LLM_API_KEY
+  script:
+    - pip install .
+    - hexhound -n -t ./ --scan-mode quick
+```
+
+## Jenkins
+
+```groovy Jenkinsfile
+pipeline {
+    agent any
+    environment {
+        HEXHOUND_LLM = credentials('hexhound-llm')
+        LLM_API_KEY = credentials('llm-api-key')
+    }
+    stages {
+        stage('Security Scan') {
+            steps {
+                sh 'pip install .'
+                sh 'hexhound -n -t ./ --scan-mode quick'
+            }
+        }
+    }
+}
+```
+
+## CircleCI
+
+```yaml .circleci/config.yml
+version: 2.1
+jobs:
+  security-scan:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - setup_remote_docker
+      - run:
+          name: Install Hexhound
+          command: pip install .
+      - run:
+          name: Run Scan
+          command: hexhound -n -t ./ --scan-mode quick
+```
+
+<Note>
+All CI platforms require Docker access. Ensure your runner has Docker available and the
+`hexhound-sandbox:latest` image present.
+</Note>
+
+<Tip>
+If diff-scope fails in CI, fetch the full branch history so merge-base and branch comparison can be
+resolved, or pass `--diff-base` explicitly.
+</Tip>

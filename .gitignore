@@ -1,0 +1,40 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+Notas.txt
+*.pem
+*.key
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Artefactos de ejecución y reportes
+hexhound_runs/
+
+# Dependencias y builds del viewer
+node_modules/
+hexhound/interface/viewer/frontend/node_modules/
+hexhound/interface/viewer/frontend/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
